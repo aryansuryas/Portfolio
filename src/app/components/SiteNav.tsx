@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { Download, Menu, Moon, Sun, X } from 'lucide-react';
 import { useTheme } from './ThemeProvider';
 
 const NAV_LINKS = [
@@ -57,7 +57,15 @@ export default function SiteNav() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="ml-auto flex items-center gap-2 sm:gap-3">
+          <a
+            href="/Aryan_Surya_S_Resume.pdf"
+            download="Aryan_Surya_S_Resume.pdf"
+            className="button resume-download-button min-h-[44px] px-4 sm:px-5 py-2 text-xs sm:text-sm"
+          >
+            <Download size={15} aria-hidden="true" />
+            <span>Resume</span>
+          </a>
           <button
             type="button"
             className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[var(--paper-line)] text-[var(--ink)] hover:border-[var(--wine)] hover:text-[var(--wine)] transition-all duration-300 ease-out"
