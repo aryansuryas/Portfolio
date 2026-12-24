@@ -87,9 +87,9 @@ export default function HomePage() {
           speed={3.6}
           curveAmount={400}
           direction="left"
-          fontSize={96}
+          fontSize={34}
           fontWeight={700}
-          letterSpacing={3}
+          letterSpacing={2}
           separator="✦"
           outline={false}
           scrollBoost={0.2}

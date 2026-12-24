@@ -143,11 +143,9 @@ export default function ContactSection() {
                 {isLimited ? 'Limit reached (2 / 2)' : submitting ? 'Submitting...' : 'Submit'}
               </button>
 
-              {mounted && (
+              {isLimited && (
                 <p className="text-center font-mono text-xs uppercase tracking-widest text-[var(--ink-soft)]">
-                  {isLimited
-                    ? `Maximum ${MAX_SUBMISSIONS} messages sent — try again in ${getResetLabel()}.`
-                    : `${remaining} of ${MAX_SUBMISSIONS} messages remaining (24h limit)`}
+                  Maximum {MAX_SUBMISSIONS} messages sent — try again in {getResetLabel()}.
                 </p>
               )}
 

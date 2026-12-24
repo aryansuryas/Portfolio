@@ -174,10 +174,10 @@ export default function CurvedLoop({
 
   const textStyle: React.CSSProperties = {
     fontFamily: 'var(--font-name), var(--font-jakarta), sans-serif',
-    fontSize: `clamp(2.25rem, ${(fontSize / 14.4).toFixed(2)}vw, ${fontSize}px)`,
+    fontSize: `clamp(1.15rem, ${(fontSize / 14.4).toFixed(2)}vw, ${fontSize}px)`,
     fontWeight,
     letterSpacing: `${letterSpacing}px`,
-    lineHeight: 1.05,
+    lineHeight: 1.1,
     color: outline ? 'transparent' : resolvedColor,
     WebkitTextStroke: outline ? `1.5px ${resolvedColor}` : undefined,
   };
@@ -236,7 +236,7 @@ export default function CurvedLoop({
   return (
     <div
       ref={containerRef}
-      className={`relative w-full overflow-x-clip border-t border-[var(--paper-line)] bg-[var(--background)] py-8 sm:py-12 select-none touch-pan-y ${
+      className={`relative w-full overflow-x-clip border-t border-[var(--paper-line)] bg-[var(--background)] py-6 sm:py-8 select-none touch-pan-y ${
         interactive ? (isDragging ? 'cursor-grabbing' : 'cursor-grab') : ''
       } ${className}`}
       style={{
