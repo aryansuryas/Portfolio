@@ -15,7 +15,7 @@ export default function HeroSection() {
 
   return (
     <section id="top" className="relative z-10 min-h-[80vh] flex flex-col justify-center pt-24">
-      <div className="content-shell">
+      <div className="w-full px-4 sm:px-8 lg:px-12">
         <motion.div
           variants={container}
           initial={false}
@@ -24,7 +24,11 @@ export default function HeroSection() {
         >
           <motion.h1
             variants={item}
-            className="hero-name sm:whitespace-nowrap text-[clamp(2.4rem,10.2vw,8.75rem)] font-extrabold leading-[0.95] tracking-[-0.035em] mb-6 text-[var(--ink)]"
+            style={{
+              wordSpacing: '0.28em',
+              WebkitTextStroke: '0.025em currentColor',
+            }}
+            className="hero-name uppercase whitespace-nowrap text-[clamp(2.2rem,10.8vw,10.5rem)] font-extrabold leading-[0.95] tracking-[-0.02em] mb-6 text-[var(--ink)]"
           >
             ARYAN SURYA S
           </motion.h1>
