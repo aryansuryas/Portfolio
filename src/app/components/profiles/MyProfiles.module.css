@@ -11,18 +11,7 @@
 }
 
 .intro {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 2rem;
   margin-bottom: clamp(2.5rem, 5vw, 4rem);
-}
-
-.introCopy {
-  max-width: 24rem;
-  color: var(--ink-soft);
-  font-size: 0.95rem;
-  line-height: 1.7;
 }
 
 .stack {
@@ -40,7 +29,7 @@
   filter: drop-shadow(0 -6px 18px rgba(13, 41, 30, 0.09));
 }
 
-/* Tab + slant together are about 52% of the card width. */
+/* Compact folder tab cutting cleanly just past "PROFILE 0X". */
 .tabRow {
   flex: none;
   display: flex;
@@ -51,11 +40,9 @@
   flex: none;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
   width: max-content;
-  min-width: calc(52% - var(--slant-width));
   padding-left: var(--inset);
-  padding-right: 0.75rem;
+  padding-right: 1.5rem;
   background: var(--card-bg);
   border-top: 1px solid var(--card-border);
   border-top-left-radius: var(--folder-radius);
@@ -66,12 +53,6 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
   white-space: nowrap;
-}
-
-.tabHandle {
-  opacity: 0.7;
-  font-weight: 500;
-  letter-spacing: 0.1em;
 }
 
 .slant {
@@ -115,22 +96,6 @@
   border-bottom: 1.5px solid currentColor;
 }
 
-.titleGroup {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  min-width: 0;
-}
-
-.meta {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  opacity: 0.78;
-}
-
 .title {
   min-width: 0;
   font-family: var(--font-display);
@@ -145,6 +110,7 @@
   align-self: flex-start;
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   gap: 0.55em;
   padding: 0.6rem 1.2rem;
   border-radius: 999px;
@@ -156,11 +122,7 @@
   text-transform: uppercase;
   white-space: nowrap;
   color: inherit;
-  transition:
-    background-color 220ms ease,
-    color 220ms ease,
-    border-color 220ms ease,
-    transform 220ms ease;
+  transition: all 300ms ease-out;
 }
 
 .link:hover {
@@ -269,12 +231,8 @@
     gap: 1rem;
   }
 
-  .tabHandle {
-    display: none;
-  }
-
   .tab {
-    min-width: calc(64% - var(--slant-width));
+    padding-right: 1rem;
     font-size: 0.64rem;
   }
 

@@ -8,6 +8,9 @@ module.exports = {
       padding: '1rem',
     },
     extend: {
+      zIndex: {
+        100: '100',
+      },
       borderRadius: {
         DEFAULT: 'var(--radius)',
         lg: 'calc(var(--radius) * 2)',
@@ -17,7 +20,7 @@ module.exports = {
       fontFamily: {
         sans: ['var(--font-jakarta)', 'sans-serif'],
         display: ['var(--font-fraunces)', 'serif'],
-        mono: ['var(--font-mono)', 'monospace'],
+        mono: ['var(--font-mono-ibm)', 'monospace'],
       },
     },
   },

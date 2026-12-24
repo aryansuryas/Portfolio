@@ -5,6 +5,9 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { useState, type CSSProperties } from 'react';
 
+const BLUR_DATA_URL =
+  'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjEwIj48cmVjdCB3aWR0aD0iOCIgaGVpZ2h0PSIxMCIgZmlsbD0iIzE0M2EyYyIvPjwvc3ZnPg==';
+
 export interface AccordionGalleryItem {
   image: string;
   label: string;
@@ -49,7 +52,7 @@ export default function AccordionGallery({
 
         return (
           <motion.a
-            key={`${item.label}-${index}`}
+            key={item.label}
             href={item.link}
             className={`accordion-gallery__item ${isActive ? 'is-active' : ''}`}
             role="listitem"
@@ -68,9 +71,11 @@ export default function AccordionGallery({
           >
             <Image
               src={item.image}
-              alt=""
+              alt={`${item.label} showcase`}
               fill
               sizes="(max-width: 767px) 100vw, 52vw"
+              placeholder="blur"
+              blurDataURL={BLUR_DATA_URL}
               className="accordion-gallery__image"
               priority={index === defaultIndex}
             />

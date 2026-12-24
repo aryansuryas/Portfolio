@@ -67,7 +67,7 @@ export default function ContactSection() {
                   id="contact-name"
                   required
                   placeholder="Name"
-                  className="w-full p-4 bg-[var(--background)] border border-[var(--paper-line)] rounded-xl text-[var(--ink)] placeholder:text-[#555555] focus:outline-none focus:border-[var(--wine)] focus:ring-1 focus:ring-[var(--gold)] transition-colors"
+                  className="w-full min-h-[44px] p-4 bg-[var(--background)] border border-[var(--paper-line)] rounded-xl text-[var(--ink)] placeholder:text-[#555555] focus:outline-none focus:border-[var(--wine)] focus:ring-1 focus:ring-[var(--gold)] transition-all duration-300 ease-out"
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                 />
                 <label htmlFor="contact-email" className="sr-only">
@@ -78,7 +78,7 @@ export default function ContactSection() {
                   required
                   type="email"
                   placeholder="Email"
-                  className="w-full p-4 bg-[var(--background)] border border-[var(--paper-line)] rounded-xl text-[var(--ink)] placeholder:text-[#555555] focus:outline-none focus:border-[var(--wine)] focus:ring-1 focus:ring-[var(--gold)] transition-colors"
+                  className="w-full min-h-[44px] p-4 bg-[var(--background)] border border-[var(--paper-line)] rounded-xl text-[var(--ink)] placeholder:text-[#555555] focus:outline-none focus:border-[var(--wine)] focus:ring-1 focus:ring-[var(--gold)] transition-all duration-300 ease-out"
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                 />
                 <label htmlFor="contact-message" className="sr-only">
@@ -89,10 +89,14 @@ export default function ContactSection() {
                   required
                   rows={4}
                   placeholder="Message"
-                  className="w-full p-4 bg-[var(--background)] border border-[var(--paper-line)] rounded-xl text-[var(--ink)] placeholder:text-[#555555] focus:outline-none focus:border-[var(--wine)] focus:ring-1 focus:ring-[var(--gold)] transition-colors"
+                  className="w-full min-h-[44px] p-4 bg-[var(--background)] border border-[var(--paper-line)] rounded-xl text-[var(--ink)] placeholder:text-[#555555] focus:outline-none focus:border-[var(--wine)] focus:ring-1 focus:ring-[var(--gold)] transition-all duration-300 ease-out"
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                 />
-                <button type="submit" className="button button-primary w-full" disabled={sending}>
+                <button
+                  type="submit"
+                  className="button button-primary min-h-[44px] w-full"
+                  disabled={sending}
+                >
                   <Send size={16} /> {sending ? 'Sending...' : 'Send'}
                 </button>
                 {error && (

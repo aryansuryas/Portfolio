@@ -60,20 +60,20 @@ function AchievementRow({ item, index }: { item: AchievementItem; index: number 
       initial={{ y: 20 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.6, delay: index * 0.1 }}
-      className="group relative py-10 border-b border-[var(--paper-line)] hover:bg-[var(--paper-panel)] transition-all duration-500 px-4 -mx-4 rounded-xl"
+      className="group relative py-10 border-b border-[var(--paper-line)] hover:bg-[var(--paper-panel)] transition-all duration-300 ease-out px-4 -mx-4 rounded-xl"
     >
-      <div className="grid grid-cols-1 md:grid-cols-[160px_1fr] gap-6 items-start">
-        <div className="flex flex-col gap-1">
-          <span className="text-[11px] font-bold uppercase tracking-[0.15em] text-[var(--wine)]">
+      <div className="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-6 items-start">
+        <div className="flex flex-col gap-1.5">
+          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--wine)]">
             {item.badge}
           </span>
-          <span className="text-[10px] uppercase tracking-wider text-[var(--ink-soft)] font-medium">
+          <span className="font-mono text-[11px] uppercase tracking-widest text-[var(--ink-soft)] font-medium">
             {item.category}
           </span>
         </div>
 
         <div className="flex flex-col gap-2">
-          <h3 className="section-subhead text-2xl md:text-3xl font-semibold text-[var(--ink)] tracking-tight group-hover:text-[var(--wine)] transition-colors">
+          <h3 className="section-subhead text-2xl md:text-3xl font-bold text-[var(--ink)] tracking-[-0.02em] group-hover:text-[var(--wine)] transition-all duration-300 ease-out">
             {item.title}
           </h3>
           <p className="text-[var(--ink-soft)] leading-relaxed max-w-3xl">{item.description}</p>

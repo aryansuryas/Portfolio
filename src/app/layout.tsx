@@ -1,16 +1,17 @@
 import React from 'react';
 import type { Metadata, Viewport } from 'next';
-import { IBM_Plex_Mono, Inter, Fraunces, Oswald } from 'next/font/google';
+import { Plus_Jakarta_Sans, JetBrains_Mono, Fraunces } from 'next/font/google';
 import { SITE_URL } from '@/lib/site';
 import '../styles/tailwind.css';
 
-const inter = Inter({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
   variable: '--font-jakarta',
   display: 'swap',
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-mono-ibm',
@@ -22,13 +23,6 @@ const fraunces = Fraunces({
   variable: '--font-fraunces',
   display: 'swap',
   style: ['normal', 'italic'],
-});
-
-const oswald = Oswald({
-  subsets: ['latin'],
-  variable: '--font-oswald',
-  display: 'swap',
-  weight: ['400', '500', '600', '700'],
 });
 
 export const viewport: Viewport = {
@@ -61,10 +55,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${ibmPlexMono.variable} ${fraunces.variable} ${oswald.variable} scroll-smooth`}
+      suppressHydrationWarning
+      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} ${fraunces.variable} scroll-smooth`}
     >
-      <body className="antialiased selection:bg-[var(--wine)] selection:text-[#faf6ee]">
-        <div className="grain-overlay" />
+      <body className="antialiased overflow-x-clip selection:bg-[var(--wine)] selection:text-[#faf6ee]">
+        <div className="grain-overlay pointer-events-none" aria-hidden="true" />
         {children}
       </body>
     </html>

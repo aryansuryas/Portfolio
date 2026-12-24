@@ -61,20 +61,14 @@ export default function HomePage() {
   return (
     <ThemeProvider>
       <SiteNav />
-      <main>
+      <main className="relative z-10 overflow-x-clip">
         <HeroSection />
         <ProjectsSection />
         <FeaturedWork />
         <section id="tech-stack" className="section bg-[var(--background)]">
           <div className="content-shell">
-            <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-              <div>
-                <p className="eyebrow">03 / Visual Experiments</p>
-                <h2 className="sec-head">Ideas in motion.</h2>
-              </div>
-              <p className="max-w-sm text-base leading-relaxed text-[var(--ink-soft)]">
-                Explore the technologies behind the interfaces and experiences I build.
-              </p>
+            <div className="mb-10">
+              <h2 className="sec-head">Ideas in motion.</h2>
             </div>
             <AccordionGallery
               items={GALLERY_ITEMS}

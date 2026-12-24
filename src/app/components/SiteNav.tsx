@@ -10,13 +10,12 @@ const NAV_LINKS = [
   { name: 'Profiles', href: '#profiles' },
   { name: 'Achievements', href: '#achievements' },
   { name: 'Education', href: '#education' },
-  { name: 'Tokens', href: '/styleguide' },
 ];
 
 export default function SiteNav() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const { theme, cycleTheme } = useTheme();
+  const { theme, mounted, cycleTheme } = useTheme();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -49,9 +48,9 @@ export default function SiteNav() {
         <nav className="hidden md:flex items-center gap-6 lg:gap-8">
           {NAV_LINKS.map((link) => (
             <a
-              key={link.name}
+              key={link.href}
               href={link.href}
-              className="text-sm font-medium text-[var(--ink)] hover:text-[var(--wine)] transition-colors"
+              className="inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--ink)] hover:text-[var(--wine)] transition-all duration-300 ease-out"
             >
               {link.name}
             </a>
@@ -60,14 +59,16 @@ export default function SiteNav() {
 
         <div className="flex items-center gap-2 sm:gap-3">
           <button
-            className="p-2.5 rounded-full border border-[var(--paper-line)] text-[var(--ink)] hover:border-[var(--wine)] hover:text-[var(--wine)] transition-all"
+            type="button"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[var(--paper-line)] text-[var(--ink)] hover:border-[var(--wine)] hover:text-[var(--wine)] transition-all duration-300 ease-out"
             onClick={cycleTheme}
             aria-label="Toggle theme"
           >
-            {theme === 'light' ? <Sun size={18} /> : <Moon size={18} />}
+            {mounted && theme === 'dark' ? <Moon size={18} /> : <Sun size={18} />}
           </button>
           <button
-            className="md:hidden p-2.5 rounded-full border border-[var(--paper-line)] text-[var(--ink)] hover:border-[var(--wine)] hover:text-[var(--wine)] transition-all"
+            type="button"
+            className="md:hidden inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[var(--paper-line)] text-[var(--ink)] hover:border-[var(--wine)] hover:text-[var(--wine)] transition-all duration-300 ease-out"
             onClick={() => setMenuOpen(true)}
             aria-label="Open navigation menu"
             aria-expanded={menuOpen}
@@ -80,17 +81,18 @@ export default function SiteNav() {
 
       <div
         id="mobile-navigation"
-        className={`fixed inset-0 z-50 flex min-h-screen flex-col bg-[var(--background)] px-[var(--edge)] py-6 transition duration-300 md:hidden ${
+        className={`fixed inset-0 z-100 flex min-h-screen flex-col bg-[var(--background)] px-[var(--edge)] py-6 transition-all duration-300 ease-out md:hidden ${
           menuOpen ? 'visible opacity-100' : 'invisible pointer-events-none opacity-0'
         }`}
         aria-hidden={!menuOpen}
       >
         <div className="flex items-center justify-between">
-          <span className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--wine)]">
+          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--wine)]">
             Navigation
           </span>
           <button
-            className="rounded-full border border-[var(--paper-line)] p-2.5 text-[var(--ink)] transition-colors hover:border-[var(--wine)] hover:text-[var(--wine)]"
+            type="button"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[var(--paper-line)] text-[var(--ink)] transition-all duration-300 ease-out hover:border-[var(--wine)] hover:text-[var(--wine)]"
             onClick={closeMenu}
             aria-label="Close navigation menu"
           >
@@ -100,12 +102,14 @@ export default function SiteNav() {
         <nav className="flex flex-1 flex-col justify-center gap-5" aria-label="Mobile navigation">
           {NAV_LINKS.map((link, index) => (
             <a
-              key={link.name}
+              key={link.href}
               href={link.href}
               onClick={closeMenu}
-              className="section-subhead border-b border-[var(--paper-line)] pb-4 text-[clamp(2.25rem,11vw,4.5rem)] font-medium leading-none text-[var(--ink)] transition-colors hover:text-[var(--wine)] focus-visible:text-[var(--wine)]"
+              className="section-subhead flex min-h-[44px] items-baseline border-b border-[var(--paper-line)] pb-4 text-[clamp(2.25rem,11vw,4.5rem)] font-bold leading-none tracking-[-0.025em] text-[var(--ink)] transition-all duration-300 ease-out hover:text-[var(--wine)] focus-visible:text-[var(--wine)]"
             >
-              <span className="mr-4 font-mono text-sm text-[var(--wine)]">0{index + 1}</span>
+              <span className="mr-4 font-mono text-xs uppercase tracking-widest text-[var(--wine)]">
+                0{index + 1}
+              </span>
               {link.name}
             </a>
           ))}

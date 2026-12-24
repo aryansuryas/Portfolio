@@ -199,7 +199,7 @@ function FeaturedWorkPanel({ item, index }: { item: FeaturedWorkItem; index: num
 
           <div className="featured-work__art-grid">
             {[0, 1, 2].map((artIndex) => (
-              <figure className="featured-work__figure" key={artIndex}>
+              <figure className="featured-work__figure" key={`${item.title}-study-${artIndex}`}>
                 <WorkArtwork item={item} index={artIndex + index * 3} />
               </figure>
             ))}
@@ -240,6 +240,7 @@ export default function FeaturedWork() {
     section.style.setProperty('--work-transitions', String(transitions));
 
     let frame = 0;
+    let isInViewport = true;
     const clearTransforms = () => {
       items.forEach((item) => {
         item.style.removeProperty('--card-x');
@@ -254,7 +255,7 @@ export default function FeaturedWork() {
 
     const updateCards = () => {
       frame = 0;
-      if (reducedMotion.matches) return;
+      if (reducedMotion.matches || !isInViewport) return;
 
       const progress = Math.min(
         transitions,
@@ -309,12 +310,30 @@ export default function FeaturedWork() {
       return () => item.removeEventListener('focusin', handleFocus);
     });
 
+    const observer =
+      'IntersectionObserver' in window
+        ? new IntersectionObserver(
+            ([entry]) => {
+              isInViewport = entry.isIntersecting;
+              if (isInViewport) {
+                scheduleUpdate();
+              } else if (frame) {
+                window.cancelAnimationFrame(frame);
+                frame = 0;
+              }
+            },
+            { rootMargin: '200px 0px' }
+          )
+        : null;
+    observer?.observe(section);
+
     updateMotionPreference();
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     window.addEventListener('resize', scheduleUpdate);
     reducedMotion.addEventListener('change', updateMotionPreference);
 
     return () => {
+      observer?.disconnect();
       if (frame) window.cancelAnimationFrame(frame);
       window.removeEventListener('scroll', scheduleUpdate);
       window.removeEventListener('resize', scheduleUpdate);

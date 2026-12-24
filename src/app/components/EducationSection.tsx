@@ -49,21 +49,23 @@ function EducationCard({ item, index }: { item: EducationMilestone; index: numbe
       {/* Timeline Node */}
       <div className="absolute left-0 top-2 w-[21px] h-[21px] rounded-full bg-[var(--wine)] border-4 border-[var(--background)] shadow-[0_0_0_2px_var(--gold)] z-10" />
 
-      <div className="bg-[var(--paper-panel)] border border-[var(--paper-line)] rounded-2xl p-8 hover:border-[var(--gold)] hover:shadow-xl hover:shadow-[var(--wine-glow)] transition-all duration-500 group">
+      <div className="h-full flex flex-col justify-between bg-[var(--paper-panel)] border border-[var(--paper-line)] rounded-2xl p-6 sm:p-8 hover:border-[var(--gold)] hover:shadow-xl hover:shadow-[var(--wine-glow)] transition-all duration-300 ease-out group">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-          <span className="font-mono text-sm font-bold text-[var(--brass-ink)] tracking-widest">
+          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--brass-ink)]">
             {item.year}
           </span>
-          <div className="bg-[var(--background)] text-[var(--ink)] px-4 py-1.5 rounded-full text-xs font-bold border border-[var(--gold)]">
+          <div className="bg-[var(--background)] text-[var(--ink)] px-4 py-1.5 rounded-full font-mono text-xs font-semibold uppercase tracking-widest border border-[var(--gold)]">
             <span className="opacity-75 mr-2 font-medium">{item.scoreLabel}:</span>
             {item.score}
           </div>
         </div>
 
-        <h3 className="section-subhead text-2xl font-bold text-[var(--ink)] mb-1 leading-tight">
-          {item.degree}
-        </h3>
-        <h4 className="text-[var(--wine)] font-semibold mb-4 tracking-wide">{item.institution}</h4>
+        <div>
+          <h3 className="section-subhead text-2xl font-bold tracking-[-0.02em] text-[var(--ink)] mb-1 leading-tight">
+            {item.degree}
+          </h3>
+          <h4 className="text-[var(--wine)] font-semibold tracking-wide">{item.institution}</h4>
+        </div>
       </div>
     </motion.div>
   );

@@ -36,10 +36,6 @@ export default function MyProfiles() {
               Around the web
             </h2>
           </div>
-          <p className={styles.introCopy}>
-            Scroll through the stacked deck to explore my LeetCode, YouTube, LinkedIn, and GitHub
-            profiles.
-          </p>
         </header>
       </div>
 
@@ -64,7 +60,6 @@ export default function MyProfiles() {
             <div className={styles.tabRow}>
               <div className={styles.tab}>
                 <span>Profile {String(index + 1).padStart(2, '0')}</span>
-                <span className={styles.tabHandle}>{profile.handle}</span>
               </div>
               <svg
                 className={styles.slant}
@@ -84,10 +79,7 @@ export default function MyProfiles() {
             <div className={styles.body}>
               <div className={styles.inner}>
                 <div className={styles.header}>
-                  <div className={styles.titleGroup}>
-                    <span className={styles.meta}>{profile.meta}</span>
-                    <h3 className={styles.title}>{profile.name}</h3>
-                  </div>
+                  <h3 className={styles.title}>{profile.name}</h3>
 
                   <a
                     href={profile.href}
