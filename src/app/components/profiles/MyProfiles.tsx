@@ -31,7 +31,7 @@ export default function MyProfiles() {
       <div className="content-shell">
         <header className={styles.intro}>
           <div>
-            <p className="eyebrow">04 / Profiles</p>
+            <p className="eyebrow">02 / Profiles</p>
             <h2 className="sec-head" id="profiles-heading">
               Around the web
             </h2>

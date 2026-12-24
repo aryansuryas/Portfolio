@@ -813,18 +813,10 @@
     margin-top: 0.5rem;
   }
 
-  .hero-name,
   .section-subhead {
     font-family: var(--font-secondary);
     font-optical-sizing: auto;
     font-style: normal;
-  }
-
-  .hero-name {
-    letter-spacing: -0.035em;
-  }
-
-  .section-subhead {
     letter-spacing: -0.02em;
   }
 

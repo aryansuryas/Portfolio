@@ -77,7 +77,7 @@ export default function EducationSection() {
       <div className="content-shell">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.5fr] gap-16">
           <div>
-            <p className="eyebrow">06 / Journey</p>
+            <p className="eyebrow">04 / Journey</p>
             <h2 className="sec-head mb-6">Education</h2>
           </div>
 

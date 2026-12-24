@@ -1,12 +1,12 @@
 'use client';
 import React from 'react';
 import HeroSection from './components/HeroSection';
-import ProjectsSection from './components/ProjectsSection';
 import FeaturedWork from './components/FeaturedWork';
 import MyProfiles from './components/profiles/MyProfiles';
 import AchievementsSection from './components/AchievementsSection';
 import EducationSection from './components/EducationSection';
 import ContactSection from './components/ContactSection';
+import CurvedLoop from './components/CurvedLoop';
 import SiteNav from './components/SiteNav';
 import SiteFooter from './components/SiteFooter';
 import { ThemeProvider } from './components/ThemeProvider';
@@ -63,7 +63,6 @@ export default function HomePage() {
       <SiteNav />
       <main className="relative z-10 overflow-x-clip">
         <HeroSection />
-        <ProjectsSection />
         <FeaturedWork />
         <section id="tech-stack" className="section bg-[var(--background)]">
           <div className="content-shell">
@@ -82,6 +81,24 @@ export default function HomePage() {
         <AchievementsSection />
         <EducationSection />
         <ContactSection />
+        <CurvedLoop
+          marqueeText="✦ ARYAN SURYA S"
+          shape="line"
+          speed={3.6}
+          curveAmount={400}
+          direction="left"
+          fontSize={96}
+          fontWeight={700}
+          letterSpacing={3}
+          separator="✦"
+          outline={false}
+          scrollBoost={0.2}
+          edgeFade={0.6}
+          interactive={true}
+          pauseOnHover={false}
+          separatorColor={null}
+          color={null}
+        />
       </main>
       <SiteFooter />
     </ThemeProvider>

@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useRef, type CSSProperties } from 'react';
-import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowUpRight, GitBranch, Globe, X } from 'lucide-react';
 
 interface FeaturedWorkItem {
   title: string;
@@ -9,7 +10,12 @@ interface FeaturedWorkItem {
   category: string;
   disciplines: string[];
   description: string;
+  details: string;
+  architecture: string;
+  challenge: string;
+  tags: string[];
   href: string;
+  demo?: string;
   artwork: 'cosmos' | 'vision' | 'gesture';
 }
 
@@ -21,6 +27,12 @@ const WORK_ITEMS: FeaturedWorkItem[] = [
     disciplines: ['Creative development', '3D web', 'Motion design'],
     description:
       'A cinematic journey through cosmic time, shaped by scroll, particle systems, and a quiet sense of scale.',
+    details:
+      'Engineered a full-screen web experience using Three.js and GSAP. Each scroll position is mapped to a distinct cosmic era with synchronized particle systems and ambient audio.',
+    architecture: 'React + Three.js + GSAP + Howler.js for spatial audio and smooth transitions.',
+    challenge:
+      'Orchestrating complex animation sequences while maintaining 60fps across different devices.',
+    tags: ['Three.js', 'GSAP', 'React'],
     href: 'https://github.com/aryansuryas/Parallax-Earth',
     artwork: 'cosmos',
   },
@@ -31,6 +43,12 @@ const WORK_ITEMS: FeaturedWorkItem[] = [
     disciplines: ['Real-time vision', 'Interaction design', 'Python'],
     description:
       'A camera-based experiment that turns hand gestures into a responsive canvas for visual effects.',
+    details:
+      'Tracks hands via MediaPipe and applies stylized visual effects inside a hand-framed region using OpenCV. Includes jitter smoothing and gesture-based UI controls.',
+    architecture: 'Python + OpenCV + MediaPipe + NumPy for real-time landmark processing.',
+    challenge:
+      'Eliminating tracking jitter and ensuring low-latency mask generation for real-time feedback.',
+    tags: ['Python', 'OpenCV', 'MediaPipe'],
     href: 'https://github.com/aryansuryas/Hand-Frame-FX',
     artwork: 'vision',
   },
@@ -41,6 +59,12 @@ const WORK_ITEMS: FeaturedWorkItem[] = [
     disciplines: ['Gesture recognition', 'Computer vision', 'Prototyping'],
     description:
       'A touch-free calculator that interprets raised fingers and makes simple arithmetic feel tangible.',
+    details:
+      'Detects raised fingers to compute live arithmetic sums. Uses geometric rules for reliable finger extension detection and features a live HUD.',
+    architecture: 'Python + MediaPipe for hand landmark interpretation and HUD overlay.',
+    challenge:
+      'Designing a reliable heuristic for finger curl detection that works across various hand orientations.',
+    tags: ['AI', 'Computer Vision', 'Python'],
     href: 'https://github.com/aryansuryas/Hand-Frame-Addition',
     artwork: 'gesture',
   },
@@ -155,17 +179,39 @@ function WorkArtwork({ item, index }: { item: FeaturedWorkItem; index: number })
   );
 }
 
-function FeaturedWorkPanel({ item, index }: { item: FeaturedWorkItem; index: number }) {
+function FeaturedWorkPanel({
+  item,
+  index,
+  onSelect,
+}: {
+  item: FeaturedWorkItem;
+  index: number;
+  onSelect: (project: FeaturedWorkItem) => void;
+}) {
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      onSelect(item);
+    }
+  };
+
   return (
     <li
       className="featured-work__item"
       data-featured-item
       style={{ '--work-index': index } as CSSProperties}
     >
-      <article className={`featured-work__panel featured-work__panel--${item.artwork}`}>
+      <article
+        role="button"
+        tabIndex={0}
+        aria-label={`Open ${item.title} details and GitHub link`}
+        onClick={() => onSelect(item)}
+        onKeyDown={handleKeyDown}
+        className={`featured-work__panel featured-work__panel--${item.artwork} cursor-pointer`}
+      >
         <div className="featured-work__paper-topline">
           <p>
-            Featured work <span> / 0{index + 1}</span>
+            Featured project <span> / 0{index + 1}</span>
           </p>
           <p>{item.category}</p>
         </div>
@@ -187,14 +233,28 @@ function FeaturedWorkPanel({ item, index }: { item: FeaturedWorkItem; index: num
                 <li key={discipline}>{discipline}</li>
               ))}
             </ul>
-            <a
-              className="featured-work__project-link"
-              href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View project <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
+            <div className="mt-5 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onSelect(item);
+                }}
+                className="button button-primary min-h-[44px]"
+              >
+                View details
+              </button>
+              <a
+                className="featured-work__project-link mt-0 inline-flex min-h-[44px] items-center"
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(event) => event.stopPropagation()}
+              >
+                <GitBranch size={16} aria-hidden="true" />
+                GitHub <ArrowUpRight size={17} aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
           <div className="featured-work__art-grid">
@@ -215,6 +275,19 @@ function FeaturedWorkPanel({ item, index }: { item: FeaturedWorkItem; index: num
 export default function FeaturedWork() {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const [selected, setSelected] = useState<FeaturedWorkItem | null>(null);
+
+  useEffect(() => {
+    document.body.style.overflow = selected ? 'hidden' : '';
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSelected(null);
+    };
+    if (selected) document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [selected]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -344,7 +417,7 @@ export default function FeaturedWork() {
 
   return (
     <section
-      id="featured-work"
+      id="projects"
       className="featured-work-section"
       ref={sectionRef}
       aria-labelledby="featured-work-title"
@@ -352,25 +425,128 @@ export default function FeaturedWork() {
       <div className="content-shell">
         <header className="featured-work__header">
           <div>
-            <p className="eyebrow">02 / Featured Work</p>
+            <p className="eyebrow">01 / Selected Work</p>
             <h2 className="sec-head" id="featured-work-title">
-              Selected work
+              Featured Projects
             </h2>
           </div>
-          <a className="featured-work__all-link" href="#projects">
-            See all works <ArrowDownRight size={17} aria-hidden="true" />
-          </a>
         </header>
 
         <div className="featured-work__stage" ref={stageRef}>
           <ol className="featured-work__list">
             {WORK_ITEMS.map((item, index) => (
-              <FeaturedWorkPanel item={item} index={index} key={item.title} />
+              <FeaturedWorkPanel
+                item={item}
+                index={index}
+                key={item.title}
+                onSelect={setSelected}
+              />
             ))}
           </ol>
         </div>
         <div className="featured-work__runway" aria-hidden="true" />
       </div>
+
+      <AnimatePresence>
+        {selected && (
+          <div className="fixed inset-0 z-100 flex items-center justify-center p-4 sm:p-12">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelected(null)}
+              className="modal-backdrop absolute inset-0"
+            />
+
+            <motion.article
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-modal-title"
+              initial={{ opacity: 0, scale: 0.94, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 20 }}
+              transition={{ duration: 0.25, ease: 'easeOut' }}
+              className="relative w-full max-w-4xl max-h-[90svh] overflow-y-auto bg-[var(--background)] rounded-[2rem] sm:rounded-[2.75rem] shadow-2xl border border-[var(--paper-line)]"
+            >
+              <button
+                type="button"
+                aria-label="Close project details"
+                onClick={() => setSelected(null)}
+                className="absolute top-5 right-5 sm:top-8 sm:right-8 min-w-[44px] min-h-[44px] w-12 h-12 rounded-full border border-[var(--paper-line)] bg-[var(--background)] flex items-center justify-center text-[var(--ink-soft)] hover:bg-[var(--ink)] hover:text-[#faf6ee] transition-all duration-300 ease-out z-20"
+              >
+                <X size={20} aria-hidden="true" />
+              </button>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2">
+                <div className="p-8 sm:p-12 lg:p-14 bg-[var(--paper-panel)] flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-[var(--paper-line)]">
+                  <p className="eyebrow mb-5">
+                    {selected.year} / {selected.category}
+                  </p>
+                  <h2
+                    id="project-modal-title"
+                    className="text-4xl sm:text-5xl font-bold tracking-[-0.025em] text-[var(--ink)] mb-6 leading-[0.98]"
+                  >
+                    {selected.title}
+                  </h2>
+                  <p className="text-lg sm:text-xl text-[var(--ink-soft)] leading-relaxed mb-8">
+                    {selected.details}
+                  </p>
+
+                  <div className="flex flex-wrap gap-4">
+                    <a
+                      href={selected.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="button button-primary min-h-[44px]"
+                    >
+                      <GitBranch size={18} aria-hidden="true" /> Open on GitHub
+                    </a>
+                    {selected.demo && (
+                      <a
+                        href={selected.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="button button-secondary min-h-[44px]"
+                      >
+                        <Globe size={18} aria-hidden="true" /> Live Demo
+                      </a>
+                    )}
+                  </div>
+                </div>
+
+                <div className="p-8 sm:p-12 lg:p-14 flex flex-col justify-center gap-10">
+                  <div>
+                    <h4 className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--wine)] mb-3">
+                      Architecture
+                    </h4>
+                    <p className="text-[var(--ink-soft)] leading-relaxed font-medium">
+                      {selected.architecture}
+                    </p>
+                  </div>
+                  <div>
+                    <h4 className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--wine)] mb-3">
+                      The Challenge
+                    </h4>
+                    <p className="text-[var(--ink-soft)] leading-relaxed font-medium">
+                      {selected.challenge}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {selected.tags.map((tag) => (
+                      <span
+                        key={`modal-${selected.title}-${tag}`}
+                        className="font-mono text-xs uppercase tracking-widest px-4 py-2 bg-[var(--paper-panel)] rounded-xl font-semibold border border-[var(--paper-line)]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </motion.article>
+          </div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
