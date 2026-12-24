@@ -16,7 +16,12 @@ export default function HeroSection() {
   return (
     <section id="top" className="relative z-10 min-h-[80vh] flex flex-col justify-center pt-24">
       <div className="content-shell">
-        <motion.div variants={container} initial={false} animate="show" className="max-w-4xl">
+        <motion.div
+          variants={container}
+          initial={false}
+          animate="show"
+          className="mx-auto flex w-full flex-col items-center text-center"
+        >
           <motion.h1
             variants={item}
             className="hero-name sm:whitespace-nowrap text-[clamp(2.4rem,10.2vw,8.75rem)] font-extrabold leading-[0.95] tracking-[-0.035em] mb-6 text-[var(--ink)]"
@@ -35,7 +40,7 @@ export default function HeroSection() {
 
           <motion.p
             variants={item}
-            className="text-xl sm:text-2xl leading-relaxed text-[var(--ink-soft)] max-w-2xl"
+            className="mx-auto text-xl sm:text-2xl leading-relaxed text-[var(--ink-soft)] max-w-2xl"
           >
             Computer Science &amp; AI Builder. Engineering fast, hyper-scalable applications.
           </motion.p>
