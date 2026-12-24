@@ -1,13 +1,73 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Send } from 'lucide-react';
 
 const WEB3FORMS_ACCESS_KEY = '6a4ad1c8-ca5e-41a6-93d7-9ff4cc4ee736';
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
+const RATE_LIMIT_KEY = 'portfolio-contact-submissions';
+const MAX_SUBMISSIONS = 2;
+const WINDOW_MS = 24 * 60 * 60 * 1000; // 24 hours
+
+function readRecentSubmissions(): number[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(RATE_LIMIT_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    const cutoff = Date.now() - WINDOW_MS;
+    return parsed.filter((ts): ts is number => typeof ts === 'number' && ts > cutoff);
+  } catch {
+    return [];
+  }
+}
+
 export default function ContactSection() {
   const [submitting, setSubmitting] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [submissions, setSubmissions] = useState<number[]>([]);
+  const [limitError, setLimitError] = useState('');
+
+  useEffect(() => {
+    setMounted(true);
+    setSubmissions(readRecentSubmissions());
+  }, []);
+
+  const remaining = Math.max(0, MAX_SUBMISSIONS - submissions.length);
+  const isLimited = mounted && remaining === 0;
+
+  const getResetLabel = () => {
+    if (!submissions.length) return 'tomorrow';
+    const oldest = Math.min(...submissions);
+    const msLeft = Math.max(0, oldest + WINDOW_MS - Date.now());
+    const hours = Math.ceil(msLeft / (60 * 60 * 1000));
+    return hours <= 1 ? 'about 1 hour' : `about ${hours} hours`;
+  };
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    setLimitError('');
+    const recent = readRecentSubmissions();
+    setSubmissions(recent);
+
+    if (recent.length >= MAX_SUBMISSIONS) {
+      e.preventDefault();
+      setLimitError(
+        `Submission limit reached (${MAX_SUBMISSIONS} messages per 24 hours). Please try again in ${getResetLabel()}.`
+      );
+      return;
+    }
+
+    const updated = [...recent, Date.now()];
+    try {
+      window.localStorage.setItem(RATE_LIMIT_KEY, JSON.stringify(updated));
+    } catch {
+      // Ignore storage quota / privacy mode errors
+    }
+    setSubmissions(updated);
+    setSubmitting(true);
+  };
 
   return (
     <section id="contact" className="section contact-section bg-[var(--background)]">
@@ -21,7 +81,7 @@ export default function ContactSection() {
             <form
               action={WEB3FORMS_ENDPOINT}
               method="POST"
-              onSubmit={() => setSubmitting(true)}
+              onSubmit={handleSubmit}
               className="space-y-6"
             >
               <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
@@ -43,8 +103,9 @@ export default function ContactSection() {
                 name="name"
                 type="text"
                 required
+                disabled={isLimited}
                 placeholder="Name"
-                className="w-full min-h-[44px] p-4 bg-[var(--background)] border border-[var(--paper-line)] rounded-xl text-[var(--ink)] placeholder:text-[#555555] focus:outline-none focus:border-[var(--wine)] focus:ring-1 focus:ring-[var(--gold)] transition-all duration-300 ease-out"
+                className="w-full min-h-[44px] p-4 bg-[var(--background)] border border-[var(--paper-line)] rounded-xl text-[var(--ink)] placeholder:text-[#555555] focus:outline-none focus:border-[var(--wine)] focus:ring-1 focus:ring-[var(--gold)] transition-all duration-300 ease-out disabled:opacity-60 disabled:cursor-not-allowed"
               />
 
               <label htmlFor="contact-email" className="sr-only">
@@ -55,8 +116,9 @@ export default function ContactSection() {
                 name="email"
                 type="email"
                 required
+                disabled={isLimited}
                 placeholder="Email"
-                className="w-full min-h-[44px] p-4 bg-[var(--background)] border border-[var(--paper-line)] rounded-xl text-[var(--ink)] placeholder:text-[#555555] focus:outline-none focus:border-[var(--wine)] focus:ring-1 focus:ring-[var(--gold)] transition-all duration-300 ease-out"
+                className="w-full min-h-[44px] p-4 bg-[var(--background)] border border-[var(--paper-line)] rounded-xl text-[var(--ink)] placeholder:text-[#555555] focus:outline-none focus:border-[var(--wine)] focus:ring-1 focus:ring-[var(--gold)] transition-all duration-300 ease-out disabled:opacity-60 disabled:cursor-not-allowed"
               />
 
               <label htmlFor="contact-message" className="sr-only">
@@ -67,17 +129,33 @@ export default function ContactSection() {
                 name="message"
                 required
                 rows={4}
+                disabled={isLimited}
                 placeholder="Message"
-                className="w-full min-h-[44px] p-4 bg-[var(--background)] border border-[var(--paper-line)] rounded-xl text-[var(--ink)] placeholder:text-[#555555] focus:outline-none focus:border-[var(--wine)] focus:ring-1 focus:ring-[var(--gold)] transition-all duration-300 ease-out"
+                className="w-full min-h-[44px] p-4 bg-[var(--background)] border border-[var(--paper-line)] rounded-xl text-[var(--ink)] placeholder:text-[#555555] focus:outline-none focus:border-[var(--wine)] focus:ring-1 focus:ring-[var(--gold)] transition-all duration-300 ease-out disabled:opacity-60 disabled:cursor-not-allowed"
               />
 
               <button
                 type="submit"
-                className="button button-primary min-h-[44px] w-full"
-                disabled={submitting}
+                className="button button-primary min-h-[44px] w-full disabled:opacity-60 disabled:cursor-not-allowed"
+                disabled={submitting || isLimited}
               >
-                <Send size={16} aria-hidden="true" /> {submitting ? 'Submitting...' : 'Submit'}
+                <Send size={16} aria-hidden="true" />{' '}
+                {isLimited ? 'Limit reached (2 / 2)' : submitting ? 'Submitting...' : 'Submit'}
               </button>
+
+              {mounted && (
+                <p className="text-center font-mono text-xs uppercase tracking-widest text-[var(--ink-soft)]">
+                  {isLimited
+                    ? `Maximum ${MAX_SUBMISSIONS} messages sent — try again in ${getResetLabel()}.`
+                    : `${remaining} of ${MAX_SUBMISSIONS} messages remaining (24h limit)`}
+                </p>
+              )}
+
+              {limitError && (
+                <p className="text-center text-sm font-medium text-[var(--wine)]" role="alert">
+                  {limitError}
+                </p>
+              )}
             </form>
           </div>
         </div>

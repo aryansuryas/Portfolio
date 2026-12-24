@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Metadata, Viewport } from 'next';
-import { Plus_Jakarta_Sans, JetBrains_Mono, Fraunces } from 'next/font/google';
+import { Plus_Jakarta_Sans, JetBrains_Mono, Fraunces, Archivo } from 'next/font/google';
 import { SITE_URL } from '@/lib/site';
 import '../styles/tailwind.css';
 
@@ -23,6 +23,13 @@ const fraunces = Fraunces({
   variable: '--font-fraunces',
   display: 'swap',
   style: ['normal', 'italic'],
+});
+
+const archivo = Archivo({
+  subsets: ['latin'],
+  weight: ['800', '900'],
+  variable: '--font-name',
+  display: 'swap',
 });
 
 export const viewport: Viewport = {
@@ -56,7 +63,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} ${fraunces.variable} scroll-smooth`}
+      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} ${fraunces.variable} ${archivo.variable} scroll-smooth`}
     >
       <body className="antialiased overflow-x-clip selection:bg-[var(--wine)] selection:text-[#faf6ee]">
         <div className="grain-overlay pointer-events-none" aria-hidden="true" />
