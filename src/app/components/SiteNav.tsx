@@ -1,8 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Download, Menu, Moon, Sun, X } from 'lucide-react';
-import { useTheme } from './ThemeProvider';
+import { Download, Menu, X } from 'lucide-react';
 
 const NAV_LINKS = [
   { name: 'Work', href: '#projects' },
@@ -15,7 +14,6 @@ const NAV_LINKS = [
 export default function SiteNav() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const { theme, mounted, cycleTheme } = useTheme();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -66,14 +64,6 @@ export default function SiteNav() {
             <Download size={15} aria-hidden="true" />
             <span>Resume</span>
           </a>
-          <button
-            type="button"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[var(--paper-line)] text-[var(--ink)] hover:border-[var(--wine)] hover:text-[var(--wine)] transition-all duration-300 ease-out"
-            onClick={cycleTheme}
-            aria-label="Toggle theme"
-          >
-            {mounted && theme === 'dark' ? <Moon size={18} /> : <Sun size={18} />}
-          </button>
           <button
             type="button"
             className="md:hidden inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[var(--paper-line)] text-[var(--ink)] hover:border-[var(--wine)] hover:text-[var(--wine)] transition-all duration-300 ease-out"

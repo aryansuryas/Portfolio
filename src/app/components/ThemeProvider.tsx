@@ -12,7 +12,6 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
-const THEMES: Theme[] = ['light', 'dark'];
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>('light');
@@ -20,13 +19,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     setMounted(true);
-    const saved = window.localStorage.getItem('portfolio-theme') as Theme | null;
-    if (saved && THEMES.includes(saved)) {
-      setThemeState(saved);
-      document.documentElement.dataset.theme = saved;
-    } else {
-      document.documentElement.dataset.theme = 'light';
-    }
+    setThemeState('light');
+    document.documentElement.dataset.theme = 'light';
+    window.localStorage.setItem('portfolio-theme', 'light');
   }, []);
 
   useEffect(() => {

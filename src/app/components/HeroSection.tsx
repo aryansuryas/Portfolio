@@ -29,15 +29,6 @@ export default function HeroSection() {
             ARYAN SURYA S
           </motion.h1>
 
-          <motion.a
-            variants={item}
-            className="button resume-download-button min-h-[44px] mb-7 transition-all duration-300 ease-out"
-            href="/Aryan_Surya_S_Resume.pdf"
-            download="Aryan_Surya_S_Resume.pdf"
-          >
-            Resume
-          </motion.a>
-
           <motion.p
             variants={item}
             className="mx-auto text-xl sm:text-2xl leading-relaxed text-[var(--ink-soft)] max-w-2xl"
