@@ -1,49 +1,13 @@
 'use client';
 
 import React, { useState } from 'react';
-import emailjs from '@emailjs/browser';
 import { Send } from 'lucide-react';
 
-const sanitize = (value: string) => value.replace(/<[^>]*>/g, '').trim();
+const WEB3FORMS_ACCESS_KEY = '6a4ad1c8-ca5e-41a6-93d7-9ff4cc4ee736';
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
 export default function ContactSection() {
-  const [submitted, setSubmitted] = useState(false);
-  const [sending, setSending] = useState(false);
-  const [error, setError] = useState('');
-  const [form, setForm] = useState({ name: '', email: '', message: '' });
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError('');
-
-    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
-    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
-    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
-    if (!serviceId || !templateId || !publicKey) {
-      setError('The contact form is unavailable because its EmailJS settings are missing.');
-      return;
-    }
-
-    setSending(true);
-    try {
-      await emailjs.send(
-        serviceId,
-        templateId,
-        {
-          from_name: sanitize(form.name),
-          from_email: sanitize(form.email),
-          message: sanitize(form.message),
-        },
-        publicKey
-      );
-      setSubmitted(true);
-      setError('');
-    } catch {
-      setError('Failed to send message. Please try again.');
-    } finally {
-      setSending(false);
-    }
-  };
+  const [submitting, setSubmitting] = useState(false);
 
   return (
     <section id="contact" className="section contact-section bg-[var(--background)]">
@@ -53,59 +17,68 @@ export default function ContactSection() {
             <h2 className="sec-head mb-8">Get In Touch</h2>
           </div>
 
-          <div className="bg-[var(--paper-panel)] p-10 rounded-3xl border border-[var(--paper-line)]">
-            {submitted ? (
-              <p className="text-center py-10" role="status">
-                Sent!
-              </p>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <label htmlFor="contact-name" className="sr-only">
-                  Name
-                </label>
-                <input
-                  id="contact-name"
-                  required
-                  placeholder="Name"
-                  className="w-full min-h-[44px] p-4 bg-[var(--background)] border border-[var(--paper-line)] rounded-xl text-[var(--ink)] placeholder:text-[#555555] focus:outline-none focus:border-[var(--wine)] focus:ring-1 focus:ring-[var(--gold)] transition-all duration-300 ease-out"
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                />
-                <label htmlFor="contact-email" className="sr-only">
-                  Email
-                </label>
-                <input
-                  id="contact-email"
-                  required
-                  type="email"
-                  placeholder="Email"
-                  className="w-full min-h-[44px] p-4 bg-[var(--background)] border border-[var(--paper-line)] rounded-xl text-[var(--ink)] placeholder:text-[#555555] focus:outline-none focus:border-[var(--wine)] focus:ring-1 focus:ring-[var(--gold)] transition-all duration-300 ease-out"
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                />
-                <label htmlFor="contact-message" className="sr-only">
-                  Message
-                </label>
-                <textarea
-                  id="contact-message"
-                  required
-                  rows={4}
-                  placeholder="Message"
-                  className="w-full min-h-[44px] p-4 bg-[var(--background)] border border-[var(--paper-line)] rounded-xl text-[var(--ink)] placeholder:text-[#555555] focus:outline-none focus:border-[var(--wine)] focus:ring-1 focus:ring-[var(--gold)] transition-all duration-300 ease-out"
-                  onChange={(e) => setForm({ ...form, message: e.target.value })}
-                />
-                <button
-                  type="submit"
-                  className="button button-primary min-h-[44px] w-full"
-                  disabled={sending}
-                >
-                  <Send size={16} /> {sending ? 'Sending...' : 'Send'}
-                </button>
-                {error && (
-                  <p className="text-sm text-[var(--wine)]" role="alert">
-                    {error}
-                  </p>
-                )}
-              </form>
-            )}
+          <div className="bg-[var(--paper-panel)] p-8 sm:p-10 rounded-3xl border border-[var(--paper-line)]">
+            <form
+              action={WEB3FORMS_ENDPOINT}
+              method="POST"
+              onSubmit={() => setSubmitting(true)}
+              className="space-y-6"
+            >
+              <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
+              <input type="hidden" name="subject" value="New message from Portfolio" />
+              <input
+                type="checkbox"
+                name="botcheck"
+                className="hidden"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+              />
+
+              <label htmlFor="contact-name" className="sr-only">
+                Name
+              </label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                required
+                placeholder="Name"
+                className="w-full min-h-[44px] p-4 bg-[var(--background)] border border-[var(--paper-line)] rounded-xl text-[var(--ink)] placeholder:text-[#555555] focus:outline-none focus:border-[var(--wine)] focus:ring-1 focus:ring-[var(--gold)] transition-all duration-300 ease-out"
+              />
+
+              <label htmlFor="contact-email" className="sr-only">
+                Email
+              </label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                required
+                placeholder="Email"
+                className="w-full min-h-[44px] p-4 bg-[var(--background)] border border-[var(--paper-line)] rounded-xl text-[var(--ink)] placeholder:text-[#555555] focus:outline-none focus:border-[var(--wine)] focus:ring-1 focus:ring-[var(--gold)] transition-all duration-300 ease-out"
+              />
+
+              <label htmlFor="contact-message" className="sr-only">
+                Message
+              </label>
+              <textarea
+                id="contact-message"
+                name="message"
+                required
+                rows={4}
+                placeholder="Message"
+                className="w-full min-h-[44px] p-4 bg-[var(--background)] border border-[var(--paper-line)] rounded-xl text-[var(--ink)] placeholder:text-[#555555] focus:outline-none focus:border-[var(--wine)] focus:ring-1 focus:ring-[var(--gold)] transition-all duration-300 ease-out"
+              />
+
+              <button
+                type="submit"
+                className="button button-primary min-h-[44px] w-full"
+                disabled={submitting}
+              >
+                <Send size={16} aria-hidden="true" /> {submitting ? 'Submitting...' : 'Submit'}
+              </button>
+            </form>
           </div>
         </div>
       </div>
