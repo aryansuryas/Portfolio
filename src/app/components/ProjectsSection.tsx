@@ -93,9 +93,9 @@ export default function ProjectsSection() {
               onClick={() => setSelected(project)}
               className="group cursor-pointer"
             >
-              <div className="relative aspect-[4/5] bg-[var(--paper-panel)] border border-[var(--paper-line)] rounded-[2.5rem] p-10 flex flex-col justify-between overflow-hidden hover:border-[var(--wine)] transition-all duration-700">
+              <div className="relative aspect-[4/5] bg-[var(--paper-panel)] border border-[var(--paper-line)] rounded-[2.5rem] p-10 flex flex-col justify-between overflow-hidden hover:border-[var(--gold)] hover:shadow-xl hover:shadow-[var(--wine-glow)] transition-all duration-700">
                 {/* Decorative background number */}
-                <span className="absolute top-16 right-6 text-[10rem] font-black text-[var(--ink)]/5 select-none transition-transform duration-700 group-hover:-translate-y-4 group-hover:text-[var(--wine)]/5">
+                <span className="project-card-num absolute top-14 right-7 text-[9.5rem] font-black select-none leading-none transition-all duration-700 group-hover:-translate-y-4">
                   {index + 1}
                 </span>
 
@@ -110,12 +110,12 @@ export default function ProjectsSection() {
                       rel="noreferrer"
                       aria-label={`Open ${project.title} on GitHub`}
                       onClick={(event) => event.stopPropagation()}
-                      className="w-12 h-12 rounded-full border border-[var(--paper-line)] flex items-center justify-center bg-[var(--background)] group-hover:bg-[var(--wine)] group-hover:text-white group-hover:border-[var(--wine)] transition-all duration-500"
+                      className="w-12 h-12 rounded-full border border-[var(--gold)] flex items-center justify-center bg-[var(--background)] text-[var(--ink)] group-hover:bg-[var(--wine)] group-hover:text-[#faf6ee] group-hover:border-[var(--wine)] transition-all duration-500"
                     >
                       <GithubIcon />
                     </a>
                   ) : (
-                    <div className="w-12 h-12 rounded-full border border-[var(--paper-line)] flex items-center justify-center bg-[var(--background)] group-hover:bg-[var(--wine)] group-hover:text-white group-hover:border-[var(--wine)] transition-all duration-500">
+                    <div className="w-12 h-12 rounded-full border border-[var(--gold)] flex items-center justify-center bg-[var(--background)] text-[var(--ink)] group-hover:bg-[var(--wine)] group-hover:text-[#faf6ee] group-hover:border-[var(--wine)] transition-all duration-500">
                       <GithubIcon />
                     </div>
                   )}
@@ -125,14 +125,14 @@ export default function ProjectsSection() {
                   <h3 className="section-subhead text-3xl font-bold text-[var(--ink)] mb-4 tracking-tight leading-none group-hover:translate-x-2 transition-transform duration-500">
                     {project.title}
                   </h3>
-                  <p className="text-[var(--ink-soft)] text-lg leading-relaxed mb-8 opacity-80 group-hover:opacity-100 transition-opacity">
+                  <p className="text-[var(--ink-soft)] text-lg leading-relaxed mb-8">
                     {project.description}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-[var(--background)] border border-[var(--paper-line)] rounded-full text-[var(--ink-faint)] group-hover:border-[var(--wine)]/30 group-hover:text-[var(--wine)] transition-colors"
+                        className="text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-[var(--background)] border border-[var(--paper-line)] rounded-full text-[var(--ink)] group-hover:border-[var(--gold)] transition-colors"
                       >
                         {tag}
                       </span>
@@ -153,7 +153,7 @@ export default function ProjectsSection() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelected(null)}
-              className="absolute inset-0 bg-[var(--ink)]/40 backdrop-blur-md"
+              className="absolute inset-0 bg-[#0d291e]/45 backdrop-blur-md"
             />
 
             <motion.article

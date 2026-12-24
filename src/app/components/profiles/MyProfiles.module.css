@@ -1,0 +1,322 @@
+.section {
+  --offset: var(--nav-h, 80px);
+  --tab-height: 2.85rem;
+  --slant-width: calc(var(--tab-height) * 1.227);
+  --folder-radius: 1.25rem;
+  --inset: max(var(--edge, clamp(1.25rem, 5vw, 4rem)), calc((100% - var(--container, 1200px)) / 2));
+  position: relative;
+  background: var(--background);
+  padding-top: clamp(4rem, 8vw, 7rem);
+  padding-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.introCopy {
+  max-width: 24rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.stack {
+  position: relative;
+}
+
+.card {
+  position: sticky;
+  top: var(--offset);
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--offset));
+  height: calc(100svh - var(--offset));
+  color: var(--card-fg);
+  filter: drop-shadow(0 -6px 18px rgba(13, 41, 30, 0.09));
+}
+
+/* Tab + slant together are about 52% of the card width. */
+.tabRow {
+  flex: none;
+  display: flex;
+  height: var(--tab-height);
+}
+
+.tab {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: max-content;
+  min-width: calc(52% - var(--slant-width));
+  padding-left: var(--inset);
+  padding-right: 0.75rem;
+  background: var(--card-bg);
+  border-top: 1px solid var(--card-border);
+  border-top-left-radius: var(--folder-radius);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tabHandle {
+  opacity: 0.7;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+.slant {
+  flex: none;
+  width: var(--slant-width);
+  height: 100%;
+  margin-left: -1px;
+  fill: var(--card-bg);
+}
+
+.slantStroke {
+  fill: none;
+  stroke: var(--card-border);
+  stroke-width: 1;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  margin-top: -1px;
+  padding: clamp(1rem, 3svh, 2.5rem) var(--inset);
+  padding-bottom: max(clamp(1.25rem, 3.5svh, 2.75rem), env(safe-area-inset-bottom));
+  background: var(--card-bg);
+  border-top: 1px solid var(--card-border);
+  border-top-right-radius: var(--folder-radius);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.75rem, 2.5svh, 1.5rem);
+  height: 100%;
+}
+
+.header {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.5rem, 1.5svh, 0.875rem);
+  padding-bottom: clamp(0.75rem, 2svh, 1.25rem);
+  border-bottom: 1.5px solid currentColor;
+}
+
+.titleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.meta {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+.title {
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, min(12vw, 9.5svh), 6.25rem);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+
+.link {
+  flex: none;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-family: var(--font-mono);
+  font-size: clamp(0.72rem, 0.68rem + 0.15vw, 0.82rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: inherit;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    border-color 220ms ease,
+    transform 220ms ease;
+}
+
+.link:hover {
+  background: var(--card-accent);
+  border-color: var(--card-accent);
+  color: var(--card-bg);
+  transform: translateY(-1px);
+}
+
+.link:hover .arrow {
+  transform: translateX(3px);
+}
+
+.link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.arrow {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  transition: transform 220ms ease;
+}
+
+/* Wider screens: the link sits aligned on the right end of the header line. */
+@media (min-width: 48rem) {
+  .header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+  }
+
+  .link {
+    align-self: flex-end;
+  }
+}
+
+/* Browser-style frame: takes leftover height so preview scales neatly. */
+.window {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--window-bg);
+  border-radius: clamp(0.75rem, 2vmin, 1.125rem);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  overflow: hidden;
+}
+
+.windowBar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  height: clamp(1.9rem, 4.5svh, 2.5rem);
+  padding-inline: clamp(0.75rem, 2vmin, 1.125rem);
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.windowDots {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.windowDots span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--window-dot);
+}
+
+.windowUrl {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.55);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.preview {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.preview img {
+  object-fit: contain;
+  padding: clamp(0.75rem, 3vmin, 2rem);
+}
+
+@media (max-width: 640px) {
+  .section {
+    --tab-height: 2.35rem;
+    --folder-radius: 1rem;
+  }
+
+  .intro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .tabHandle {
+    display: none;
+  }
+
+  .tab {
+    min-width: calc(64% - var(--slant-width));
+    font-size: 0.64rem;
+  }
+
+  .windowUrl {
+    font-size: 0.58rem;
+  }
+}
+
+/* Short landscape phones */
+@media (max-height: 500px) {
+  .section {
+    --tab-height: 2rem;
+  }
+
+  .body {
+    padding-block: 0.5rem;
+  }
+
+  .inner {
+    gap: 0.5rem;
+  }
+
+  .header {
+    padding-bottom: 0.375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: 32rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .preview {
+    min-height: 18rem;
+  }
+
+  .link,
+  .arrow {
+    transition: none;
+  }
+}

@@ -60,14 +60,14 @@ function AchievementRow({ item, index }: { item: AchievementItem; index: number 
       initial={{ y: 20 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.6, delay: index * 0.1 }}
-      className="group relative py-10 border-b border-[var(--paper-line)] hover:bg-[var(--wine-glow)]/5 transition-all duration-500 px-4 -mx-4 rounded-xl"
+      className="group relative py-10 border-b border-[var(--paper-line)] hover:bg-[var(--paper-panel)] transition-all duration-500 px-4 -mx-4 rounded-xl"
     >
       <div className="grid grid-cols-1 md:grid-cols-[160px_1fr] gap-6 items-start">
         <div className="flex flex-col gap-1">
           <span className="text-[11px] font-bold uppercase tracking-[0.15em] text-[var(--wine)]">
             {item.badge}
           </span>
-          <span className="text-[10px] uppercase tracking-wider text-[var(--ink-faint)] font-medium">
+          <span className="text-[10px] uppercase tracking-wider text-[var(--ink-soft)] font-medium">
             {item.category}
           </span>
         </div>

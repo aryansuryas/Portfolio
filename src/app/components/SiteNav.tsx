@@ -7,6 +7,7 @@ import { useTheme } from './ThemeProvider';
 const NAV_LINKS = [
   { name: 'Work', href: '#projects' },
   { name: 'Tech', href: '#tech-stack' },
+  { name: 'Profiles', href: '#profiles' },
   { name: 'Achievements', href: '#achievements' },
   { name: 'Education', href: '#education' },
   { name: 'Tokens', href: '/styleguide' },
@@ -40,10 +41,8 @@ export default function SiteNav() {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 border-b border-[var(--paper-line)] transition-all duration-300 ${
-        scrolled
-          ? 'bg-[var(--background)]/80 backdrop-blur-xl border-b border-[var(--paper-line)] py-3'
-          : 'py-6'
+      className={`site-nav fixed top-0 inset-x-0 z-50 h-[var(--nav-h)] flex items-center border-b border-[var(--paper-line)] transition-all duration-300 ${
+        scrolled ? 'site-nav--scrolled' : ''
       }`}
     >
       <div className="content-shell flex items-center justify-between">
@@ -52,7 +51,7 @@ export default function SiteNav() {
             <a
               key={link.name}
               href={link.href}
-              className="text-sm font-medium text-[var(--ink-soft)] hover:text-[var(--wine)] transition-colors"
+              className="text-sm font-medium text-[var(--ink)] hover:text-[var(--wine)] transition-colors"
             >
               {link.name}
             </a>

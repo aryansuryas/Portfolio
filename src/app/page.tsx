@@ -3,7 +3,7 @@ import React from 'react';
 import HeroSection from './components/HeroSection';
 import ProjectsSection from './components/ProjectsSection';
 import FeaturedWork from './components/FeaturedWork';
-import LeetCodeStickyCard from './components/LeetCodeStickyCard';
+import MyProfiles from './components/profiles/MyProfiles';
 import AchievementsSection from './components/AchievementsSection';
 import EducationSection from './components/EducationSection';
 import ContactSection from './components/ContactSection';
@@ -84,7 +84,7 @@ export default function HomePage() {
             />
           </div>
         </section>
-        <LeetCodeStickyCard />
+        <MyProfiles />
         <AchievementsSection />
         <EducationSection />
         <ContactSection />

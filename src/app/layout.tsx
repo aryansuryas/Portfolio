@@ -34,7 +34,7 @@ const oswald = Oswald({
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#fbf7ec',
+  themeColor: '#faf6ee',
 };
 
 export const metadata: Metadata = {
@@ -63,7 +63,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       lang="en"
       className={`${inter.variable} ${ibmPlexMono.variable} ${fraunces.variable} ${oswald.variable} scroll-smooth`}
     >
-      <body className="antialiased selection:bg-[var(--wine)] selection:text-white">
+      <body className="antialiased selection:bg-[var(--wine)] selection:text-[#faf6ee]">
         <div className="grain-overlay" />
         {children}
       </body>

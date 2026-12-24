@@ -47,15 +47,15 @@ function EducationCard({ item, index }: { item: EducationMilestone; index: numbe
       <div className="absolute left-[10px] top-2 bottom-0 w-px bg-[var(--paper-line)] group-last:hidden" />
 
       {/* Timeline Node */}
-      <div className="absolute left-0 top-2 w-[21px] h-[21px] rounded-full bg-[var(--ink)] border-4 border-[var(--background)] shadow-[0_0_0_2px_var(--wine)] z-10" />
+      <div className="absolute left-0 top-2 w-[21px] h-[21px] rounded-full bg-[var(--wine)] border-4 border-[var(--background)] shadow-[0_0_0_2px_var(--gold)] z-10" />
 
-      <div className="bg-[var(--paper-panel)] border border-[var(--paper-line)] rounded-2xl p-8 hover:border-[var(--wine)] hover:shadow-xl hover:shadow-[var(--wine-glow)] transition-all duration-500 group">
+      <div className="bg-[var(--paper-panel)] border border-[var(--paper-line)] rounded-2xl p-8 hover:border-[var(--gold)] hover:shadow-xl hover:shadow-[var(--wine-glow)] transition-all duration-500 group">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <span className="font-mono text-sm font-bold text-[var(--brass-ink)] tracking-widest">
             {item.year}
           </span>
-          <div className="bg-[var(--wine-glow)] text-[var(--wine)] px-4 py-1.5 rounded-full text-xs font-bold border border-[var(--wine)]/10">
-            <span className="opacity-70 mr-2 font-medium">{item.scoreLabel}:</span>
+          <div className="bg-[var(--background)] text-[var(--ink)] px-4 py-1.5 rounded-full text-xs font-bold border border-[var(--gold)]">
+            <span className="opacity-75 mr-2 font-medium">{item.scoreLabel}:</span>
             {item.score}
           </div>
         </div>
