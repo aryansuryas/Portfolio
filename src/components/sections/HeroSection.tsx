@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useCallback, useLayoutEffect, useRef } from 'react';
-import ShinyText from './ShinyText';
+import ShinyText from '@/components/ui/ShinyText';
 
 const PROBE = 200;
 

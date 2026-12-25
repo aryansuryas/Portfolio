@@ -30,7 +30,7 @@ export default function CurvedLoop({
   direction = 'left',
   fontSize = 96,
   fontWeight = 700,
-  letterSpacing = 3,
+  letterSpacing = 2,
   separator = '✦',
   outline = false,
   scrollBoost = 0.2,

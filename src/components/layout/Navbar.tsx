@@ -11,7 +11,7 @@ const NAV_LINKS = [
   { name: 'Education', href: '#education' },
 ];
 
-export default function SiteNav() {
+export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 
-export default function SiteFooter() {
+export default function Footer() {
   const [year, setYear] = useState<number>(2026);
 
   useEffect(() => {

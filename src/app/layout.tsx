@@ -2,7 +2,7 @@ import React from 'react';
 import type { Metadata, Viewport } from 'next';
 import { Plus_Jakarta_Sans, JetBrains_Mono, Fraunces, Archivo } from 'next/font/google';
 import { SITE_URL } from '@/lib/site';
-import '../styles/tailwind.css';
+import '@/styles/globals.css';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -27,7 +27,6 @@ const fraunces = Fraunces({
 
 const archivo = Archivo({
   subsets: ['latin'],
-  weight: ['800', '900'],
   variable: '--font-name',
   display: 'swap',
 });

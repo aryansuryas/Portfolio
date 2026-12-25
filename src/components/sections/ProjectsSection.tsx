@@ -272,7 +272,7 @@ function FeaturedWorkPanel({
   );
 }
 
-export default function FeaturedWork() {
+export default function ProjectsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState<FeaturedWorkItem | null>(null);

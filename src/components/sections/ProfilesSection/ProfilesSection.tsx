@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { profiles, type ProfileItem } from './profiles';
-import styles from './MyProfiles.module.css';
+import styles from './ProfilesSection.module.css';
 
 function ProfilePreview({ profile }: { profile: ProfileItem }) {
   const [src, setSrc] = useState(profile.image);
@@ -25,7 +25,7 @@ function ProfilePreview({ profile }: { profile: ProfileItem }) {
   );
 }
 
-export default function MyProfiles() {
+export default function ProfilesSection() {
   return (
     <section id="profiles" className={styles.section} aria-labelledby="profiles-heading">
       <div className="content-shell">

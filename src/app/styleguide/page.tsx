@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import SiteFooter from '../components/SiteFooter';
-import SiteNav from '../components/SiteNav';
-import { ThemeProvider } from '../components/ThemeProvider';
+import Footer from '@/components/layout/Footer';
+import Navbar from '@/components/layout/Navbar';
+import { ThemeProvider } from '@/components/layout/ThemeProvider';
 import StyleguidePreview from './StyleguidePreview';
 
 export const metadata: Metadata = {
@@ -12,11 +12,11 @@ export const metadata: Metadata = {
 export default function StyleguidePage() {
   return (
     <ThemeProvider>
-      <SiteNav />
+      <Navbar />
       <main>
         <StyleguidePreview />
       </main>
-      <SiteFooter />
+      <Footer />
     </ThemeProvider>
   );
 }
