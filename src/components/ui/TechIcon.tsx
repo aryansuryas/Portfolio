@@ -32,8 +32,7 @@ import {
 
 type SimpleIcon = { path: string; hex: string };
 type PathIcon = { path: string; color: string };
-type MonoIcon = { monogram: string; color: string };
-type IconDef = PathIcon | MonoIcon;
+type IconDef = PathIcon;
 
 const brand = (icon: SimpleIcon): PathIcon => ({ path: icon.path, color: `#${icon.hex}` });
 
@@ -57,7 +56,6 @@ const ICONS: Record<string, IconDef> = {
   Bootstrap: brand(siBootstrap),
   'Node.js': brand(siNodedotjs),
   Express: brand(siExpress),
-  'REST API': { monogram: 'API', color: '#143a2c' },
   PHP: brand(siPhp),
   Flask: brand(siFlask),
   Git: brand(siGit),
@@ -67,7 +65,6 @@ const ICONS: Record<string, IconDef> = {
   NumPy: brand(siNumpy),
   Laravel: brand(siLaravel),
   LangChain: brand(siLangchain),
-  OpenAI: { monogram: 'AI', color: '#10a37f' },
   'Google Gemini': brand(siGooglegemini),
   MediaPipe: brand(siMediapipe),
   OpenCV: brand(siOpencv),
@@ -80,18 +77,6 @@ const ICONS: Record<string, IconDef> = {
 export default function TechIcon({ name }: { name: string }) {
   const def = ICONS[name];
   if (!def) return null;
-
-  if ('monogram' in def) {
-    return (
-      <span
-        className="accordion-gallery__tag-logo--mono"
-        aria-hidden="true"
-        style={{ color: def.color }}
-      >
-        {def.monogram}
-      </span>
-    );
-  }
 
   return (
     <svg

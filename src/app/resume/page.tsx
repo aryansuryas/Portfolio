@@ -66,9 +66,10 @@ export default function ResumePage() {
               download="Aryan_Surya_S_Resume.pdf"
               className="inline-flex items-center gap-2 px-5 py-2 rounded text-xs font-semibold uppercase tracking-wider transition-all"
               style={{
-                background: 'var(--wine)',
-                color: 'var(--paper)',
-                boxShadow: '0 4px 12px var(--wine-glow)',
+                background: 'var(--resume-button-start)',
+                color: 'var(--resume-button-ink)',
+                border: '1px solid var(--button-border)',
+                boxShadow: '0 4px 12px rgba(255, 70, 162, 0.32)',
               }}
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -628,9 +629,10 @@ export default function ResumePage() {
               download="Aryan_Surya_S_Resume.pdf"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold text-xs uppercase tracking-wider transition-all"
               style={{
-                background: 'var(--wine)',
-                color: 'var(--paper)',
-                boxShadow: '0 4px 14px var(--wine-glow)',
+                background: 'var(--resume-button-start)',
+                color: 'var(--resume-button-ink)',
+                border: '1px solid var(--button-border)',
+                boxShadow: '0 4px 14px rgba(255, 70, 162, 0.32)',
               }}
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

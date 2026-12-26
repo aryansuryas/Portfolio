@@ -26,11 +26,12 @@
   --brass: #c8ab70;
   --brass-ink: #9a7b3e;
 
-  --resume-button-start: #143a2c;
-  --resume-button-end: #143a2c;
-  --resume-button-hover-start: #0d291e;
-  --resume-button-hover-end: #0d291e;
-  --resume-button-ink: #faf6ee;
+  --resume-button-start: #ff46a2;
+  --resume-button-end: #ff46a2;
+  --resume-button-hover-start: #e6358e;
+  --resume-button-hover-end: #e6358e;
+  --resume-button-ink: #111111;
+  --button-border: #d92d83;
 
   --macro: #1e4d3b;
   --macro-dark: #143a2c;
@@ -66,11 +67,12 @@
   --gold-deep: #c8ab70;
   --brass: #c8ab70;
   --brass-ink: #e6d6b5;
-  --resume-button-start: #c8ab70;
-  --resume-button-end: #c8ab70;
-  --resume-button-hover-start: #e6d6b5;
-  --resume-button-hover-end: #e6d6b5;
+  --resume-button-start: #ff46a2;
+  --resume-button-end: #ff46a2;
+  --resume-button-hover-start: #e6358e;
+  --resume-button-hover-end: #e6358e;
   --resume-button-ink: #111111;
+  --button-border: #d92d83;
   --macro: #c8ab70;
   --macro-dark: #e6d6b5;
   --macro-ink: #0d291e;
@@ -642,10 +644,10 @@
 
   .styleguide-action {
     min-height: 2.8rem;
-    border: 1px solid var(--wine);
+    border: 1px solid var(--button-border);
     padding: 0.65rem 1rem;
-    background: var(--wine);
-    color: var(--paper-panel);
+    background: var(--resume-button-start);
+    color: var(--resume-button-ink);
     font: 600 0.72rem var(--font-mono);
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -989,16 +991,16 @@
   }
 
   .button-primary {
-    background: var(--wine);
-    border: 1px solid var(--gold);
+    background: var(--resume-button-start);
+    border: 1px solid var(--button-border);
     color: var(--resume-button-ink) !important;
   }
 
   .button-primary:hover {
-    background: var(--wine-dark);
-    border-color: var(--gold-light);
+    background: var(--resume-button-hover-start);
+    border-color: var(--resume-button-hover-start);
     transform: translateY(-2px);
-    box-shadow: 0 10px 22px var(--wine-glow);
+    box-shadow: 0 10px 22px rgba(255, 70, 162, 0.35);
   }
 
   .button-secondary {
@@ -1007,9 +1009,9 @@
   }
 
   .button-secondary:hover {
-    border-color: var(--gold-deep);
+    border-color: var(--button-border);
     color: var(--ink);
-    background: var(--paper-panel);
+    background: rgba(255, 70, 162, 0.14);
     transform: translateY(-2px);
   }
 
@@ -1017,26 +1019,26 @@
     position: relative;
     overflow: hidden;
     gap: 0.5rem;
-    border: 1px solid var(--gold);
+    border: 1px solid var(--button-border);
     color: var(--resume-button-ink) !important;
     background: linear-gradient(
       135deg,
       var(--resume-button-start) 0%,
       var(--resume-button-end) 100%
     );
-    box-shadow: 0 8px 22px rgb(13 41 30 / 0.18);
+    box-shadow: 0 8px 22px rgba(255, 70, 162, 0.28);
   }
 
   .resume-download-button:hover {
     color: var(--resume-button-ink) !important;
-    border-color: var(--gold-light);
+    border-color: var(--resume-button-hover-start);
     background: linear-gradient(
       135deg,
       var(--resume-button-hover-start) 0%,
       var(--resume-button-hover-end) 100%
     );
     transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgb(13 41 30 / 0.24);
+    box-shadow: 0 12px 28px rgba(255, 70, 162, 0.38);
   }
 
   .modal-backdrop {

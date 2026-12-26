@@ -14,7 +14,7 @@ export const TECH_STACK_ITEMS: AccordionGalleryItem[] = [
   {
     label: 'Backend',
     link: '#tech-stack',
-    items: ['Node.js', 'Express', 'REST API', 'PHP', 'Flask'],
+    items: ['Node.js', 'Express', 'PHP', 'Flask'],
   },
   {
     label: 'Tools',
@@ -27,7 +27,6 @@ export const TECH_STACK_ITEMS: AccordionGalleryItem[] = [
       'NumPy',
       'Laravel',
       'LangChain',
-      'OpenAI',
       'Google Gemini',
       'MediaPipe',
       'OpenCV',

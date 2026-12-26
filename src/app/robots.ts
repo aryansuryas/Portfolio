@@ -10,6 +10,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/api/', '/_next/', '/admin/'],
       },
     ],
-    sitemap: new URL('/sitemap.xml', SITE_URL).toString(),
+    ...(SITE_URL ? { sitemap: new URL('/sitemap.xml', SITE_URL).toString() } : {}),
   };
 }

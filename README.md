@@ -28,7 +28,7 @@ Open [http://localhost:4028](http://localhost:4028).
 
 Copy `.env.example` to `.env.local` and configure the values you need:
 
-- `NEXT_PUBLIC_SITE_URL` sets the canonical site origin. Production defaults to `https://aryansurya.com`; development defaults to `http://localhost:4028`.
+- `NEXT_PUBLIC_SITE_URL` sets the canonical site origin. Development defaults to `http://localhost:4028`; Vercel deployments automatically fall back to `VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_URL` when unset.
 - `NEXT_PUBLIC_EMAILJS_SERVICE_ID`, `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID`, and `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY` enable contact form submissions. The form reports when these settings are missing.
 - `CONTEXT_DEV_API_KEY` enables styleguide extraction. It is server-side only; no extraction request is made until the preview is submitted. A cache miss may consume Context.dev credits.
 

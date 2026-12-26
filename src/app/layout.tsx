@@ -38,14 +38,14 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: SITE_URL,
+  ...(SITE_URL ? { metadataBase: SITE_URL } : {}),
   title: 'Aryan Surya S — Computer Science & AI Builder',
   description:
     'Building high-performance full-stack applications with a focus on computer vision and cosmic web experiences.',
   openGraph: {
     title: 'Aryan Surya S',
     description: 'Computer Science & AI Builder',
-    url: SITE_URL.toString(),
+    ...(SITE_URL ? { url: SITE_URL.toString() } : {}),
     siteName: 'Aryan Surya Portfolio',
     locale: 'en_US',
     type: 'website',
