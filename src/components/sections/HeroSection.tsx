@@ -89,10 +89,9 @@ export default function HeroSection() {
               shineWidth={67}
               softness={1}
               trigger="loop"
-              delay={1}
+              delay={0}
               angle={91}
               bands={3}
-              followPointer
             />
           </span>
         </h1>

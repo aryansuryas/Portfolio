@@ -114,10 +114,6 @@ export default function ProfilesSection() {
                       <span />
                       <span />
                     </div>
-                    <span className={styles.windowUrl}>
-                      {profile.href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
-                    </span>
-                    <span style={{ width: '2.25rem' }} />
                   </div>
                   <div className={styles.preview}>
                     <ProfilePreview profile={profile} />

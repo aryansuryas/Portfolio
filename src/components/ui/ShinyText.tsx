@@ -101,7 +101,12 @@ export default function ShinyText({
         el.style.backgroundPosition = '100% 50%';
       } else {
         const elapsed = ((now - startTime) / 1000) % totalCycle;
-        if (elapsed <= cycleSec) {
+        if (waitSec === 0) {
+          // One exact repeat-x tile period for backgroundSize: 250% 100% (100% / (2.5 - 1) * 2.5 = 166.6667%).
+          const progress = elapsed / cycleSec;
+          const pos = -(progress * (250 / 1.5));
+          el.style.backgroundPosition = `${pos.toFixed(2)}% 50%`;
+        } else if (elapsed <= cycleSec) {
           const progress = elapsed / cycleSec;
           const pos = 100 - progress * 200; // smooth sweep across gradient
           el.style.backgroundPosition = `${pos.toFixed(2)}% 50%`;

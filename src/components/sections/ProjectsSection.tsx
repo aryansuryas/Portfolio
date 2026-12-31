@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, GitBranch, Globe, X } from 'lucide-react';
 
@@ -276,6 +277,11 @@ export default function ProjectsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState<FeaturedWorkItem | null>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = selected ? 'hidden' : '';
@@ -447,106 +453,110 @@ export default function ProjectsSection() {
         <div className="featured-work__runway" aria-hidden="true" />
       </div>
 
-      <AnimatePresence>
-        {selected && (
-          <div className="fixed inset-0 z-100 flex items-center justify-center p-4 sm:p-12">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setSelected(null)}
-              className="modal-backdrop absolute inset-0"
-            />
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {selected && (
+              <div className="fixed inset-0 z-100 flex items-center justify-center p-4 sm:p-12">
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  onClick={() => setSelected(null)}
+                  className="modal-backdrop absolute inset-0"
+                />
 
-            <motion.article
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="project-modal-title"
-              initial={{ opacity: 0, scale: 0.94, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.94, y: 20 }}
-              transition={{ duration: 0.25, ease: 'easeOut' }}
-              className="relative w-full max-w-4xl max-h-[90svh] overflow-y-auto bg-[var(--background)] rounded-[2rem] sm:rounded-[2.75rem] shadow-2xl border border-[var(--paper-line)]"
-            >
-              <button
-                type="button"
-                aria-label="Close project details"
-                onClick={() => setSelected(null)}
-                className="absolute top-5 right-5 sm:top-8 sm:right-8 min-w-[44px] min-h-[44px] w-12 h-12 rounded-full border border-[var(--paper-line)] bg-[var(--background)] flex items-center justify-center text-[var(--ink-soft)] hover:bg-[var(--ink)] hover:text-[#faf6ee] transition-all duration-300 ease-out z-20"
-              >
-                <X size={20} aria-hidden="true" />
-              </button>
-
-              <div className="grid grid-cols-1 lg:grid-cols-2">
-                <div className="p-8 sm:p-12 lg:p-14 bg-[var(--paper-panel)] flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-[var(--paper-line)]">
-                  <p className="eyebrow mb-5">
-                    {selected.year} / {selected.category}
-                  </p>
-                  <h2
-                    id="project-modal-title"
-                    className="text-4xl sm:text-5xl font-bold tracking-[-0.025em] text-[var(--ink)] mb-6 leading-[0.98]"
+                <motion.article
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby="project-modal-title"
+                  initial={{ opacity: 0, scale: 0.94, y: 20 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.94, y: 20 }}
+                  transition={{ duration: 0.25, ease: 'easeOut' }}
+                  className="relative z-10 w-full max-w-4xl max-h-[90svh] overflow-y-auto bg-[var(--background)] rounded-[2rem] sm:rounded-[2.75rem] shadow-2xl border border-[var(--paper-line)]"
+                >
+                  <button
+                    type="button"
+                    aria-label="Close project details"
+                    onClick={() => setSelected(null)}
+                    className="absolute top-5 right-5 sm:top-8 sm:right-8 min-w-[44px] min-h-[44px] w-12 h-12 rounded-full border border-[var(--paper-line)] bg-[var(--background)] flex items-center justify-center text-[var(--ink-soft)] hover:bg-[var(--ink)] hover:text-[#faf6ee] transition-all duration-300 ease-out z-20"
                   >
-                    {selected.title}
-                  </h2>
-                  <p className="text-lg sm:text-xl text-[var(--ink-soft)] leading-relaxed mb-8">
-                    {selected.details}
-                  </p>
+                    <X size={20} aria-hidden="true" />
+                  </button>
 
-                  <div className="flex flex-wrap gap-4">
-                    <a
-                      href={selected.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="button button-primary min-h-[44px]"
-                    >
-                      <GitBranch size={18} aria-hidden="true" /> Open on GitHub
-                    </a>
-                    {selected.demo && (
-                      <a
-                        href={selected.demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="button button-secondary min-h-[44px]"
+                  <div className="grid grid-cols-1 lg:grid-cols-2">
+                    <div className="p-8 sm:p-12 lg:p-14 bg-[var(--paper-panel)] flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-[var(--paper-line)]">
+                      <p className="eyebrow mb-5">
+                        {selected.year} / {selected.category}
+                      </p>
+                      <h2
+                        id="project-modal-title"
+                        className="text-4xl sm:text-5xl font-bold tracking-[-0.025em] text-[var(--ink)] mb-6 leading-[0.98]"
                       >
-                        <Globe size={18} aria-hidden="true" /> Live Demo
-                      </a>
-                    )}
-                  </div>
-                </div>
+                        {selected.title}
+                      </h2>
+                      <p className="text-lg sm:text-xl text-[var(--ink-soft)] leading-relaxed mb-8">
+                        {selected.details}
+                      </p>
 
-                <div className="p-8 sm:p-12 lg:p-14 flex flex-col justify-center gap-10">
-                  <div>
-                    <h4 className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--wine)] mb-3">
-                      Architecture
-                    </h4>
-                    <p className="text-[var(--ink-soft)] leading-relaxed font-medium">
-                      {selected.architecture}
-                    </p>
+                      <div className="flex flex-wrap gap-4">
+                        <a
+                          href={selected.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="button button-primary min-h-[44px]"
+                        >
+                          <GitBranch size={18} aria-hidden="true" /> Open on GitHub
+                        </a>
+                        {selected.demo && (
+                          <a
+                            href={selected.demo}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="button button-secondary min-h-[44px]"
+                          >
+                            <Globe size={18} aria-hidden="true" /> Live Demo
+                          </a>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="p-8 sm:p-12 lg:p-14 flex flex-col justify-center gap-10">
+                      <div>
+                        <h4 className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--wine)] mb-3">
+                          Architecture
+                        </h4>
+                        <p className="text-[var(--ink-soft)] leading-relaxed font-medium">
+                          {selected.architecture}
+                        </p>
+                      </div>
+                      <div>
+                        <h4 className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--wine)] mb-3">
+                          The Challenge
+                        </h4>
+                        <p className="text-[var(--ink-soft)] leading-relaxed font-medium">
+                          {selected.challenge}
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {selected.tags.map((tag) => (
+                          <span
+                            key={`modal-${selected.title}-${tag}`}
+                            className="font-mono text-xs uppercase tracking-widest px-4 py-2 bg-[var(--paper-panel)] rounded-xl font-semibold border border-[var(--paper-line)]"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
                   </div>
-                  <div>
-                    <h4 className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--wine)] mb-3">
-                      The Challenge
-                    </h4>
-                    <p className="text-[var(--ink-soft)] leading-relaxed font-medium">
-                      {selected.challenge}
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {selected.tags.map((tag) => (
-                      <span
-                        key={`modal-${selected.title}-${tag}`}
-                        className="font-mono text-xs uppercase tracking-widest px-4 py-2 bg-[var(--paper-panel)] rounded-xl font-semibold border border-[var(--paper-line)]"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+                </motion.article>
               </div>
-            </motion.article>
-          </div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   );
 }

@@ -1,11 +1,19 @@
 'use client';
-import React, { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+
+import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import Image from 'next/image';
+import { AnimatePresence, motion, useInView } from 'framer-motion';
+import { X } from 'lucide-react';
 
 interface AchievementItem {
   id: string;
   category: string;
   badge: string;
+  badgeImage?: string;
+  badgeAlt?: string;
+  badgeShape?: 'sticker' | 'certificate';
+  verifyUrl?: string;
   title: string;
   description: string;
   dateOrIssuer: string;
@@ -16,6 +24,9 @@ const ACHIEVEMENTS: AchievementItem[] = [
     id: 'nptel-java',
     category: 'Certification',
     badge: 'NPTEL / IIT',
+    badgeImage: '/badges/nptel-java-certificate.jpg',
+    badgeAlt: 'NPTEL Elite Online Certification — Programming in Java awarded to Aryan Surya S',
+    badgeShape: 'certificate',
     title: 'NPTEL Certified — Programming in Java',
     description:
       'Completed the official NPTEL certification course in Java Programming with high academic distinction, mastering core OOP principles, multithreading, and collections.',
@@ -40,17 +51,29 @@ const ACHIEVEMENTS: AchievementItem[] = [
     dateOrIssuer: 'Google Cloud',
   },
   {
-    id: 'achievement-slot-4',
-    category: 'Achievement',
-    badge: 'Honors / Cert',
-    title: 'Technical Distinction & Hackathon Achievement',
+    id: 'claude-101',
+    category: 'Course Completion',
+    badge: 'Claude Academy',
+    badgeImage: '/badges/claude-101-badge.png',
+    badgeAlt: 'Claude 101 Course Completion Badge presented to Aryan Surya S by Claude Academy',
+    badgeShape: 'sticker',
+    verifyUrl: 'https://academy.claude.com/verify/73315c06c446c6f85350c51616c9ff42',
+    title: 'Claude 101 — Claude Academy',
     description:
-      'Recognized for outstanding technical performance and self-directed project execution across full-stack and AI systems development.',
-    dateOrIssuer: 'DSU / Industry',
+      'Completed the official Claude 101 course by Anthropic’s Claude Academy, covering core AI workflows, effective prompting, and practical ways to work with Claude.',
+    dateOrIssuer: 'Claude Academy',
   },
 ];
 
-function AchievementRow({ item, index }: { item: AchievementItem; index: number }) {
+function AchievementRow({
+  item,
+  index,
+  onPreview,
+}: {
+  item: AchievementItem;
+  index: number;
+  onPreview: (item: AchievementItem) => void;
+}) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-10%' });
 
@@ -62,14 +85,49 @@ function AchievementRow({ item, index }: { item: AchievementItem; index: number 
       transition={{ duration: 0.6, delay: index * 0.1 }}
       className="group relative py-10 border-b border-[var(--paper-line)] hover:bg-[var(--paper-panel)] transition-all duration-300 ease-out px-4 -mx-4 rounded-xl"
     >
-      <div className="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-6 items-start">
+      <div className="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-6 items-center">
         <div className="flex flex-col gap-1.5">
-          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--wine)]">
-            {item.badge}
-          </span>
-          <span className="font-mono text-[11px] uppercase tracking-widest text-[var(--ink-soft)] font-medium">
-            {item.category}
-          </span>
+          {item.badgeImage && item.verifyUrl ? (
+            <a
+              href={item.verifyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Verify ${item.title} credential (opens in a new tab)`}
+              className="inline-flex w-fit min-w-[44px] min-h-[44px] items-center justify-center rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--wine)] transition-all duration-300 ease-out hover:scale-105"
+            >
+              <Image
+                src={item.badgeImage}
+                alt={item.badgeAlt ?? `${item.title} badge`}
+                width={116}
+                height={116}
+                className="h-[7.25rem] w-[7.25rem] object-contain drop-shadow-[0_6px_14px_rgba(13,41,30,0.12)]"
+              />
+            </a>
+          ) : item.badgeImage && item.badgeShape === 'certificate' ? (
+            <button
+              type="button"
+              onClick={() => onPreview(item)}
+              aria-label={`View ${item.title} certificate`}
+              className="group/cert relative inline-flex w-fit min-w-[44px] min-h-[44px] overflow-hidden rounded-lg border border-[var(--paper-line)] bg-white shadow-[0_6px_16px_rgba(13,41,30,0.1)] hover:border-[var(--gold)] hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--wine)] transition-all duration-300 ease-out cursor-zoom-in"
+            >
+              <Image
+                src={item.badgeImage}
+                alt={item.badgeAlt ?? `${item.title} certificate`}
+                width={160}
+                height={105}
+                className="h-auto w-[156px] object-cover"
+              />
+            </button>
+          ) : (
+            <>
+              <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--wine)]">
+                {item.badge}
+              </span>
+              <span className="font-mono text-[11px] uppercase tracking-widest text-[var(--ink-soft)] font-medium">
+                {item.category}
+              </span>
+            </>
+          )}
         </div>
 
         <div className="flex flex-col gap-2">
@@ -84,6 +142,26 @@ function AchievementRow({ item, index }: { item: AchievementItem; index: number 
 }
 
 export default function AchievementsSection() {
+  const [selected, setSelected] = useState<AchievementItem | null>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!selected) return;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSelected(null);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [selected]);
+
   return (
     <section id="achievements" className="section relative overflow-hidden">
       <div className="content-shell">
@@ -94,10 +172,60 @@ export default function AchievementsSection() {
 
         <div className="border-t border-[var(--paper-line)]">
           {ACHIEVEMENTS.map((item, i) => (
-            <AchievementRow key={item.id} item={item} index={i} />
+            <AchievementRow key={item.id} item={item} index={i} onPreview={setSelected} />
           ))}
         </div>
       </div>
+
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {selected?.badgeImage && (
+              <div className="fixed inset-0 z-100 flex items-center justify-center p-4 sm:p-8">
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  onClick={() => setSelected(null)}
+                  className="modal-backdrop absolute inset-0"
+                />
+
+                <motion.div
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label={selected.title}
+                  initial={{ opacity: 0, scale: 0.94, y: 16 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.94, y: 16 }}
+                  transition={{ duration: 0.25, ease: 'easeOut' }}
+                  className="relative z-10 w-full max-w-4xl overflow-hidden rounded-2xl border border-[var(--paper-line)] bg-[var(--background)] p-3 sm:p-5 shadow-2xl"
+                >
+                  <button
+                    type="button"
+                    aria-label="Close certificate preview"
+                    onClick={() => setSelected(null)}
+                    className="absolute top-4 right-4 z-20 inline-flex min-w-[44px] min-h-[44px] items-center justify-center rounded-full border border-[var(--paper-line)] bg-[var(--background)] text-[var(--ink)] shadow-md hover:bg-[var(--ink)] hover:text-[#faf6ee] transition-all duration-300 ease-out"
+                  >
+                    <X size={20} aria-hidden="true" />
+                  </button>
+
+                  <div className="flex items-center justify-center overflow-hidden rounded-xl bg-white">
+                    <Image
+                      src={selected.badgeImage}
+                      alt={selected.badgeAlt ?? selected.title}
+                      width={2000}
+                      height={1309}
+                      sizes="(max-width: 768px) 95vw, 900px"
+                      className="max-h-[86svh] w-auto h-auto object-contain"
+                      priority
+                    />
+                  </div>
+                </motion.div>
+              </div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
     </section>
   );
 }
