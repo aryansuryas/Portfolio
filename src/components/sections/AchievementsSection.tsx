@@ -36,9 +36,13 @@ const ACHIEVEMENTS: AchievementItem[] = [
     id: 'oracle-oci',
     category: 'Cloud Systems',
     badge: 'Oracle',
+    badgeImage: '/badges/oracle-oci-certificate.jpg',
+    badgeAlt:
+      'Oracle Cloud Infrastructure 2025 Certified Generative AI Professional certificate awarded to Aryan Surya S',
+    badgeShape: 'certificate',
     title: 'Oracle Cloud Infrastructure (OCI) Certified',
     description:
-      'Certified in Oracle Cloud Infrastructure administration, cloud service deployment, networking architectures, and IAM security controls.',
+      'Certified in Oracle Cloud Infrastructure 2025 Generative AI Professional by Oracle University, covering cloud-based AI deployment, LLM architectures, and OCI services.',
     dateOrIssuer: 'Oracle Cloud',
   },
   {
